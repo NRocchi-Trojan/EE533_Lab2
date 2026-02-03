@@ -1,0 +1,59 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : Bit1FA.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:41
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/Bit1FA.sch" Bit1FA.vf
+//Design Name: Bit1FA
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module Bit1FA(A, 
+              B, 
+              CI, 
+              CO, 
+              S);
+
+    input A;
+    input B;
+    input CI;
+   output CO;
+   output S;
+   
+   wire XLXN_9;
+   wire XLXN_10;
+   wire XLXN_11;
+   wire XLXN_12;
+   
+   XOR2 U0 (.I0(B), 
+            .I1(A), 
+            .O(XLXN_12));
+   AND2 U1 (.I0(B), 
+            .I1(A), 
+            .O(XLXN_9));
+   AND2 U2 (.I0(CI), 
+            .I1(B), 
+            .O(XLXN_10));
+   AND2 U3 (.I0(A), 
+            .I1(CI), 
+            .O(XLXN_11));
+   XOR2 U4 (.I0(CI), 
+            .I1(XLXN_12), 
+            .O(S));
+   OR3 U5 (.I0(XLXN_11), 
+           .I1(XLXN_10), 
+           .I2(XLXN_9), 
+           .O(CO));
+endmodule

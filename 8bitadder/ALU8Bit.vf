@@ -1,0 +1,110 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : ALU8Bit.vf
+// /___/   /\     Timestamp : 01/26/2026 22:40:03
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/ALU8Bit.sch" ALU8Bit.vf
+//Design Name: ALU8Bit
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module ALU8Bit(A, 
+               B, 
+               CI, 
+               clk, 
+               OP, 
+               sub, 
+               res, 
+               shift_res);
+
+    input [7:0] A;
+    input [7:0] B;
+    input CI;
+    input clk;
+    input [1:0] OP;
+    input sub;
+   output [7:0] res;
+   output [7:0] shift_res;
+   
+   wire [7:0] res_DUMMY;
+   wire [7:0] shift_res_DUMMY;
+   
+   assign res[7:0] = res_DUMMY[7:0];
+   assign shift_res[7:0] = shift_res_DUMMY[7:0];
+   ALU1Bit XLXI_12 (.A(A[4]), 
+                    .B(B[4]), 
+                    .CI(shift_res_DUMMY[3]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[4]), 
+                    .res(res_DUMMY[4]));
+   ALU1Bit XLXI_13 (.A(A[5]), 
+                    .B(B[5]), 
+                    .CI(shift_res_DUMMY[4]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[5]), 
+                    .res(res_DUMMY[5]));
+   ALU1Bit XLXI_14 (.A(A[6]), 
+                    .B(B[6]), 
+                    .CI(shift_res_DUMMY[5]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[6]), 
+                    .res(res_DUMMY[6]));
+   ALU1Bit XLXI_15 (.A(A[7]), 
+                    .B(B[7]), 
+                    .CI(res_DUMMY[6]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[7]), 
+                    .res(res_DUMMY[7]));
+   ALU1Bit XLXI_16 (.A(A[3]), 
+                    .B(B[3]), 
+                    .CI(shift_res_DUMMY[2]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[3]), 
+                    .res(res_DUMMY[3]));
+   ALU1Bit XLXI_18 (.A(A[2]), 
+                    .B(B[2]), 
+                    .CI(shift_res_DUMMY[1]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[2]), 
+                    .res(res_DUMMY[2]));
+   ALU1Bit XLXI_19 (.A(A[1]), 
+                    .B(B[1]), 
+                    .CI(shift_res_DUMMY[0]), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[1]), 
+                    .res(res_DUMMY[1]));
+   ALU1Bit XLXI_20 (.A(A[0]), 
+                    .B(B[0]), 
+                    .CI(CI), 
+                    .clk(clk), 
+                    .op(OP[1:0]), 
+                    .Sub(sub), 
+                    .Cout(shift_res_DUMMY[0]), 
+                    .res(res_DUMMY[0]));
+endmodule

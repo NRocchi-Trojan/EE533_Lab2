@@ -1,0 +1,13 @@
+[Inputs]
+cin
+sub
+=a[31:0]=
+=b[31:0]=
+=op[1:0]=
+[Outputs]
+cout
+=res[31:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel ALU32Bit
+

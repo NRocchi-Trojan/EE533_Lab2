@@ -1,0 +1,78 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : ALU32Bit.vf
+// /___/   /\     Timestamp : 01/26/2026 23:26:28
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/ALU32Bit.sch" ALU32Bit.vf
+//Design Name: ALU32Bit
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module ALU32Bit(a, 
+                b, 
+                CI, 
+                clk, 
+                op, 
+                sub, 
+                Cout, 
+                res);
+
+    input [31:0] a;
+    input [31:0] b;
+    input CI;
+    input clk;
+    input [1:0] op;
+    input sub;
+   output [31:0] Cout;
+   output [31:0] res;
+   
+   wire [31:0] res_DUMMY;
+   wire [31:0] Cout_DUMMY;
+   
+   assign Cout[31:0] = Cout_DUMMY[31:0];
+   assign res[31:0] = res_DUMMY[31:0];
+   ALU8Bit XLXI_1 (.A(a[7:0]), 
+                   .B(b[7:0]), 
+                   .CI(CI), 
+                   .clk(clk), 
+                   .OP(op[1:0]), 
+                   .res(res_DUMMY[7:0]), 
+                   .sub(sub), 
+                   .shift_res(Cout_DUMMY[7:0]));
+   ALU8Bit XLXI_2 (.A(a[15:8]), 
+                   .B(b[15:8]), 
+                   .CI(Cout_DUMMY[7]), 
+                   .clk(clk), 
+                   .OP(op[1:0]), 
+                   .res(res_DUMMY[15:8]), 
+                   .sub(sub), 
+                   .shift_res(Cout_DUMMY[15:8]));
+   ALU8Bit XLXI_3 (.A(a[23:16]), 
+                   .B(b[23:16]), 
+                   .CI(Cout_DUMMY[15]), 
+                   .clk(clk), 
+                   .OP(op[1:0]), 
+                   .res(res_DUMMY[23:16]), 
+                   .sub(sub), 
+                   .shift_res(Cout_DUMMY[23:16]));
+   ALU8Bit XLXI_4 (.A(a[31:24]), 
+                   .B(b[31:24]), 
+                   .CI(Cout_DUMMY[23]), 
+                   .clk(clk), 
+                   .OP(op[1:0]), 
+                   .res(res_DUMMY[31:24]), 
+                   .sub(sub), 
+                   .shift_res(Cout_DUMMY[31:24]));
+endmodule

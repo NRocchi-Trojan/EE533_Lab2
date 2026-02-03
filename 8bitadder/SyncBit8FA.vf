@@ -1,0 +1,97 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : SyncBit8FA.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:45
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/SyncBit8FA.sch" SyncBit8FA.vf
+//Design Name: SyncBit8FA
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 100 ps / 10 ps
+
+module FD8CE_HXILINX_SyncBit8FA(Q, C, CE, CLR, D);
+
+   
+   output [7:0]       Q;
+
+   input 	      C;	
+   input 	      CE;	
+   input 	      CLR;	
+   input  [7:0]       D;
+   
+   reg    [7:0]       Q;
+   
+   always @(posedge C or posedge CLR)
+     begin
+	if (CLR)
+	  Q <= 8'b0000_0000;
+	else if (CE)
+          Q <= D;
+     end
+   
+   
+endmodule
+`timescale 1ns / 1ps
+
+module SyncBit8FA(A, 
+                  B, 
+                  CE, 
+                  CI, 
+                  clk, 
+                  clr, 
+                  CO, 
+                  S);
+
+    input [7:0] A;
+    input [7:0] B;
+    input CE;
+    input CI;
+    input clk;
+    input clr;
+   output CO;
+   output [7:0] S;
+   
+   wire XLXN_11;
+   wire [7:0] XLXN_13;
+   wire [7:0] XLXN_14;
+   wire [7:0] XLXN_15;
+   
+   Bit8FA XLXI_1 (.A(XLXN_13[7:0]), 
+                  .B(XLXN_14[7:0]), 
+                  .CI(XLXN_11), 
+                  .CO(CO), 
+                  .S(XLXN_15[7:0]));
+   FD8CE_HXILINX_SyncBit8FA XLXI_2 (.C(clk), 
+                                    .CE(CE), 
+                                    .CLR(clr), 
+                                    .D(A[7:0]), 
+                                    .Q(XLXN_13[7:0]));
+   // synthesis attribute HU_SET of XLXI_2 is "XLXI_2_0"
+   FD8CE_HXILINX_SyncBit8FA XLXI_3 (.C(clk), 
+                                    .CE(CE), 
+                                    .CLR(clr), 
+                                    .D(B[7:0]), 
+                                    .Q(XLXN_14[7:0]));
+   // synthesis attribute HU_SET of XLXI_3 is "XLXI_3_1"
+   FD XLXI_4 (.C(clk), 
+              .D(CI), 
+              .Q(XLXN_11));
+   defparam XLXI_4.INIT = 1'b0;
+   FD8CE_HXILINX_SyncBit8FA XLXI_5 (.C(clk), 
+                                    .CE(CE), 
+                                    .CLR(clr), 
+                                    .D(XLXN_15[7:0]), 
+                                    .Q(S[7:0]));
+   // synthesis attribute HU_SET of XLXI_5 is "XLXI_5_2"
+endmodule

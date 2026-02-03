@@ -1,0 +1,127 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2003 Xilinx, Inc.
+// All Right Reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : ISE
+//  /   /         Filename : Bit8FAS_tb.ant
+// /___/   /\     Timestamp : Mon Jan 26 17:05:29 2026
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: 
+//Design Name: Bit8FAS_tb
+//Device: Xilinx
+//
+`timescale 1ns/1ps
+
+module Bit8FAS_tb;
+    reg [7:0] A = 8'b00000000;
+    reg [7:0] B = 8'b00000000;
+    reg CI = 1'b0;
+    reg sub = 1'b0;
+    wire CO;
+    wire [7:0] S;
+
+
+    Bit8FAS UUT (
+        .A(A),
+        .B(B),
+        .CI(CI),
+        .sub(sub),
+        .CO(CO),
+        .S(S));
+
+    integer TX_FILE = 0;
+    integer TX_ERROR = 0;
+    
+    initial begin    // Annotation process
+        #0;
+        ANNOTATE_CO;
+        ANNOTATE_S;
+        forever begin
+            #50;
+            ANNOTATE_CO;
+            ANNOTATE_S;
+            #50;
+        end
+    end
+
+    initial begin  // Open the annotations file...
+        TX_FILE = $fopen("C:\\Documents and Settings\\student\\Desktop\\8bitadder\\Bit8FAS_tb.ano");
+        #1000 // Final time:  1000 ns
+        $display("Success! Annotation Simulation Complete.");
+        $fdisplay(TX_FILE, "Total[%d]", TX_ERROR);
+        $fclose(TX_FILE);
+        $finish;
+    end
+
+    initial begin
+        // -------------  Current Time:  100ns
+        #100;
+        A = 8'b00000001;
+        B = 8'b00000001;
+        // -------------------------------------
+        // -------------  Current Time:  200ns
+        #100;
+        A = 8'b00000010;
+        B = 8'b00000010;
+        // -------------------------------------
+        // -------------  Current Time:  300ns
+        #100;
+        A = 8'b00000100;
+        B = 8'b00000100;
+        // -------------------------------------
+        // -------------  Current Time:  400ns
+        #100;
+        A = 8'b00001000;
+        B = 8'b00001000;
+        // -------------------------------------
+        // -------------  Current Time:  500ns
+        #100;
+        A = 8'b00010000;
+        B = 8'b00010000;
+        // -------------------------------------
+        // -------------  Current Time:  600ns
+        #100;
+        A = 8'b00100000;
+        B = 8'b00100000;
+        // -------------------------------------
+        // -------------  Current Time:  700ns
+        #100;
+        A = 8'b01000000;
+        B = 8'b01000000;
+        // -------------------------------------
+        // -------------  Current Time:  800ns
+        #100;
+        A = 8'b10000000;
+        B = 8'b10000000;
+        // -------------------------------------
+        // -------------  Current Time:  900ns
+        #100;
+        CI = 1'b1;
+        A = 8'b11111111;
+        B = 8'b00000000;
+    end
+
+    task ANNOTATE_CO;
+        #0 begin
+            $fdisplay(TX_FILE, "Annotate[%d,CO,%b]", $time, CO);
+            $fflush(TX_FILE);
+            TX_ERROR = TX_ERROR + 1;
+        end
+    endtask
+
+    task ANNOTATE_S;
+        #0 begin
+            $fdisplay(TX_FILE, "Annotate[%d,S,%b]", $time, S);
+            $fflush(TX_FILE);
+            TX_ERROR = TX_ERROR + 1;
+        end
+    endtask
+
+endmodule
+

@@ -1,0 +1,83 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : SyncBit32FAS.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:54
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/SyncBit32FAS.sch" SyncBit32FAS.vf
+//Design Name: SyncBit32FAS
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module SyncBit32FAS(A, 
+                    B, 
+                    ce, 
+                    CI, 
+                    clk, 
+                    clr, 
+                    sub, 
+                    CO, 
+                    S);
+
+    input [31:0] A;
+    input [31:0] B;
+    input ce;
+    input CI;
+    input clk;
+    input clr;
+    input sub;
+   output CO;
+   output [31:0] S;
+   
+   wire XLXN_2;
+   wire [31:0] XLXN_3;
+   wire XLXN_21;
+   wire XLXN_22;
+   wire [31:0] XLXN_23;
+   wire [31:0] XLXN_24;
+   
+   Bit32FAS XLXI_1 (.A(XLXN_24[31:0]), 
+                    .B(XLXN_23[31:0]), 
+                    .CI(XLXN_21), 
+                    .sub(XLXN_22), 
+                    .CO(XLXN_2), 
+                    .S(XLXN_3[31:0]));
+   FD XLXI_13 (.C(clk), 
+               .D(XLXN_2), 
+               .Q(CO));
+   defparam XLXI_13.INIT = 1'b0;
+   FD XLXI_17 (.C(clk), 
+               .D(CI), 
+               .Q(XLXN_21));
+   defparam XLXI_17.INIT = 1'b0;
+   FD XLXI_18 (.C(clk), 
+               .D(sub), 
+               .Q(XLXN_22));
+   defparam XLXI_18.INIT = 1'b0;
+   FD32CE XLXI_19 (.C(clk), 
+                   .CE(ce), 
+                   .CLR(clr), 
+                   .D(A[31:0]), 
+                   .Q(XLXN_24[31:0]));
+   FD32CE XLXI_20 (.C(clk), 
+                   .CE(ce), 
+                   .CLR(clr), 
+                   .D(B[31:0]), 
+                   .Q(XLXN_23[31:0]));
+   FD32CE XLXI_21 (.C(clk), 
+                   .CE(ce), 
+                   .CLR(clr), 
+                   .D(XLXN_3[31:0]), 
+                   .Q(S[31:0]));
+endmodule

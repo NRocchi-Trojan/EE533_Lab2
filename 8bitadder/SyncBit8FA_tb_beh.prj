@@ -1,0 +1,5 @@
+verilog work "Bit1FA.vf"
+verilog work "Bit8FA.vf"
+verilog work "SyncBit8FA.vf"
+verilog work "SyncBit8FA_tb.tfw"
+verilog work "C:/Xilinx/10.1/ISE/verilog/src/glbl.v"

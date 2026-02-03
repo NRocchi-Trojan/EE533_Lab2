@@ -1,0 +1,5 @@
+verilog isim_temp "ALU1Bit.vf"
+verilog isim_temp "ALU8Bit.vf"
+verilog isim_temp "ALU32Bit.vf"
+verilog isim_temp "../ALU32Bit_tb_selfcheck_beh.v"
+verilog isim_temp "C:/Xilinx/10.1/ISE/verilog/src/glbl.v"

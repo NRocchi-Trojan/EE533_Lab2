@@ -1,0 +1,4 @@
+verilog work "Bit1FA.vf"
+verilog work "Bit8FA.vf"
+verilog work "Bit32Adder.vf"
+verilog work C:/Xilinx/10.1/ISE/verilog/src/glbl.v

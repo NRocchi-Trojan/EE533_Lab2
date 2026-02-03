@@ -1,0 +1,65 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : Bit32FAS.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:57
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/Bit32FAS.sch" Bit32FAS.vf
+//Design Name: Bit32FAS
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module Bit32FAS(A, 
+                B, 
+                CI, 
+                sub, 
+                CO, 
+                S);
+
+    input [31:0] A;
+    input [31:0] B;
+    input CI;
+    input sub;
+   output CO;
+   output [31:0] S;
+   
+   wire XLXN_56;
+   wire XLXN_57;
+   wire XLXN_58;
+   
+   Bit8FAS XLXI_5 (.A(A[31:24]), 
+                   .B(B[31:24]), 
+                   .CI(CI), 
+                   .sub(sub), 
+                   .CO(XLXN_56), 
+                   .S(S[31:24]));
+   Bit8FAS XLXI_8 (.A(A[23:16]), 
+                   .B(B[23:16]), 
+                   .CI(XLXN_56), 
+                   .sub(sub), 
+                   .CO(XLXN_57), 
+                   .S(S[23:16]));
+   Bit8FAS XLXI_9 (.A(A[15:8]), 
+                   .B(B[15:8]), 
+                   .CI(XLXN_57), 
+                   .sub(sub), 
+                   .CO(XLXN_58), 
+                   .S(S[15:8]));
+   Bit8FAS XLXI_10 (.A(A[7:0]), 
+                    .B(B[7:0]), 
+                    .CI(XLXN_58), 
+                    .sub(sub), 
+                    .CO(CO), 
+                    .S(S[7:0]));
+endmodule

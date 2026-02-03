@@ -1,0 +1,1 @@
+sch2verilog -intstyle ise -family spartan3a   -w "C:/Documents and Settings/student/Desktop/8bitadder/ALU8Bit.sch" ALU8Bit.vf

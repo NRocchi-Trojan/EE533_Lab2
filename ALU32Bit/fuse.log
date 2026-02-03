@@ -1,0 +1,24 @@
+Determining compilation order of HDL files
+Analyzing Verilog file ALU32Bit_ver.v
+Analyzing Verilog file ALU32Bit_ver_tb.tfw
+Analyzing Verilog file C:/Xilinx/10.1/ISE/verilog/src/glbl.v
+Saving Verilog parse-tree work.ALU1Bit_ver into c:/documents and
+settings/student/desktop/alu32bit/isim/work/@a@l@u1@bit_ver.sdb
+Saving Verilog parse-tree work.ALU32Bit_ver into c:/documents and
+settings/student/desktop/alu32bit/isim/work/@a@l@u32@bit_ver.sdb
+Saving Verilog parse-tree work.ALU32Bit_ver_tb into c:/documents and
+settings/student/desktop/alu32bit/isim/work/@a@l@u32@bit_ver_tb.sdb
+Saving Verilog parse-tree work.glbl into c:/documents and
+settings/student/desktop/alu32bit/isim/work/glbl.sdb
+Starting static elaboration
+Completed static elaboration
+Fuse Memory Usage: 54152 Kb
+Fuse CPU Usage: 874 ms
+Compiling module glbl
+Compiling module ALU1Bit_ver
+Compiling module ALU32Bit_ver
+Compiling module ALU32Bit_ver_tb
+Compiled 4 Verilog Units
+Built simulation executable ALU32Bit_ver_tb_isim_beh.exe
+Fuse Memory Usage: 55436 Kb
+Fuse CPU Usage: 1077 ms

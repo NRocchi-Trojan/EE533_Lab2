@@ -1,0 +1,158 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2003 Xilinx, Inc.
+// All Right Reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : ISE
+//  /   /         Filename : ALU32Bit_tb.ant
+// /___/   /\     Timestamp : Mon Jan 26 20:37:25 2026
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: 
+//Design Name: ALU32Bit_tb
+//Device: Xilinx
+//
+`timescale 1ns/1ps
+
+module ALU32Bit_tb;
+    reg [31:0] a = 32'b00000000000000000000000000000000;
+    reg [31:0] b = 32'b00000000000000000000000000000000;
+    reg CI = 1'b0;
+    reg clk = 1'b0;
+    reg [1:0] op = 2'b00;
+    reg sub = 1'b0;
+    wire [31:0] Cout;
+    wire [31:0] res;
+
+    parameter PERIOD = 20;
+    parameter real DUTY_CYCLE = 0.5;
+    parameter OFFSET = 100;
+
+    initial    // Clock process for clk
+    begin
+        #OFFSET;
+        forever
+        begin
+            clk = 1'b0;
+            #(PERIOD-(PERIOD*DUTY_CYCLE)) clk = 1'b1;
+            #(PERIOD*DUTY_CYCLE);
+        end
+    end
+
+    ALU32Bit UUT (
+        .a(a),
+        .b(b),
+        .CI(CI),
+        .clk(clk),
+        .op(op),
+        .sub(sub),
+        .Cout(Cout),
+        .res(res));
+
+    integer TX_FILE = 0;
+    integer TX_ERROR = 0;
+    
+    initial begin    // Annotation process for clock clk
+        #0;
+        ANNOTATE_Cout;
+        ANNOTATE_res;
+        #OFFSET;
+        forever begin
+            #15;
+            ANNOTATE_Cout;
+            ANNOTATE_res;
+            #5;
+        end
+    end
+
+    initial begin  // Open the annotations file...
+        TX_FILE = $fopen("C:\\Documents and Settings\\student\\Desktop\\8bitadder\\ALU32Bit_tb.ano");
+        #1020 // Final time:  1020 ns
+        $display("Success! Annotation Simulation Complete.");
+        $fdisplay(TX_FILE, "Total[%d]", TX_ERROR);
+        $fclose(TX_FILE);
+        $finish;
+    end
+
+    initial begin
+        // -------------  Current Time:  105ns
+        #105;
+        a = 32'b10000000000000000000000000000000;
+        b = 32'b10000000000000000000000000000000;
+        op = 2'b10;
+        // -------------------------------------
+        // -------------  Current Time:  125ns
+        #20;
+        CI = 1'b1;
+        a = 32'b00000000000000000000000000000000;
+        b = 32'b00000000000000000000000000000000;
+        // -------------------------------------
+        // -------------  Current Time:  145ns
+        #20;
+        a = 32'b11111111111111111111111111111111;
+        // -------------------------------------
+        // -------------  Current Time:  165ns
+        #20;
+        CI = 1'b0;
+        sub = 1'b1;
+        b = 32'b11111111111111111111111111111111;
+        // -------------------------------------
+        // -------------  Current Time:  205ns
+        #40;
+        sub = 1'b0;
+        a = 32'b00000000000000000000000000000000;
+        op = 2'b00;
+        // -------------------------------------
+        // -------------  Current Time:  225ns
+        #20;
+        b = 32'b00000000000000000000000000000000;
+        // -------------------------------------
+        // -------------  Current Time:  245ns
+        #20;
+        a = 32'b11111111111111111111111111111111;
+        // -------------------------------------
+        // -------------  Current Time:  305ns
+        #60;
+        op = 2'b01;
+        // -------------------------------------
+        // -------------  Current Time:  345ns
+        #40;
+        b = 32'b11111111111111111111111111111111;
+        // -------------------------------------
+        // -------------  Current Time:  365ns
+        #20;
+        op = 2'b11;
+        // -------------------------------------
+        // -------------  Current Time:  385ns
+        #20;
+        a = 32'b01010101010101010101010101010101;
+        b = 32'b00000000000000000000000000000000;
+        // -------------------------------------
+        // -------------  Current Time:  405ns
+        #20;
+        CI = 1'b1;
+        // -------------------------------------
+    end
+
+    task ANNOTATE_Cout;
+        #0 begin
+            $fdisplay(TX_FILE, "Annotate[%d,Cout,%b]", $time, Cout);
+            $fflush(TX_FILE);
+            TX_ERROR = TX_ERROR + 1;
+        end
+    endtask
+
+    task ANNOTATE_res;
+        #0 begin
+            $fdisplay(TX_FILE, "Annotate[%d,res,%b]", $time, res);
+            $fflush(TX_FILE);
+            TX_ERROR = TX_ERROR + 1;
+        end
+    endtask
+
+endmodule
+

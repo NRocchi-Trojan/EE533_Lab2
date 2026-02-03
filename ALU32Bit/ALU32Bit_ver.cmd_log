@@ -1,0 +1,9 @@
+xst -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -ifn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.xst" -ofn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.syr"
+xst -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -ifn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.xst" -ofn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.syr"
+xst -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -ifn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.xst" -ofn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.syr"
+xst -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -ifn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.xst" -ofn "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit_ver.syr"
+ngdbuild -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -dd _ngo  -nt timestamp -i -p xc3s700a-fg484-4 "ALU32Bit_ver.ngc" ALU32Bit_ver.ngd
+map -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -p xc3s700a-fg484-4 -cm area -pr off -k 4 -c 100 -o ALU32Bit_ver_map.ncd ALU32Bit_ver.ngd ALU32Bit_ver.pcf
+par -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -w -intstyle ise -ol std -t 1 ALU32Bit_ver_map.ncd ALU32Bit_ver.ncd ALU32Bit_ver.pcf
+trce -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -e 3 -s 4 -xml ALU32Bit_ver ALU32Bit_ver.ncd -o ALU32Bit_ver.twr ALU32Bit_ver.pcf
+netgen -ise "C:/Documents and Settings/student/Desktop/ALU32Bit/ALU32Bit.ise" -intstyle ise -insert_glbl true -w -dir netgen/synthesis -ofmt verilog -sim ALU32Bit_ver.ngc ALU32Bit_ver_synthesis.v

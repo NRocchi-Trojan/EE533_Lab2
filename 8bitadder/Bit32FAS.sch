@@ -1,0 +1,239 @@
+VERSION 6
+BEGIN SCHEMATIC
+    BEGIN ATTR DeviceFamilyName "spartan3a"
+        DELETE all:0
+        EDITNAME all:0
+        EDITTRAIT all:0
+    END ATTR
+    BEGIN NETLIST
+        SIGNAL A(31:0)
+        SIGNAL A(31:24)
+        SIGNAL B(31:0)
+        SIGNAL S(31:0)
+        SIGNAL S(31:24)
+        SIGNAL S(23:16)
+        SIGNAL S(15:8)
+        SIGNAL S(7:0)
+        SIGNAL CO
+        SIGNAL CI
+        SIGNAL XLXN_56
+        SIGNAL XLXN_57
+        SIGNAL XLXN_58
+        SIGNAL sub
+        SIGNAL XLXN_60
+        SIGNAL XLXN_61
+        SIGNAL XLXN_62
+        SIGNAL XLXN_63
+        SIGNAL XLXN_65
+        SIGNAL XLXN_66(7:0)
+        SIGNAL XLXN_67(7:0)
+        SIGNAL XLXN_69(7:0)
+        SIGNAL B(23:16)
+        SIGNAL A(23:16)
+        SIGNAL B(31:24)
+        SIGNAL A(15:8)
+        SIGNAL B(15:8)
+        SIGNAL B(7:0)
+        SIGNAL A(7:0)
+        PORT Input A(31:0)
+        PORT Input B(31:0)
+        PORT Output S(31:0)
+        PORT Output CO
+        PORT Input CI
+        PORT Input sub
+        BEGIN BLOCKDEF Bit8FAS
+            TIMESTAMP 2026 1 26 21 6 26
+            RECTANGLE N 64 -256 320 0 
+            RECTANGLE N 0 -236 64 -212 
+            LINE N 64 -224 0 -224 
+            RECTANGLE N 0 -172 64 -148 
+            LINE N 64 -160 0 -160 
+            LINE N 64 -96 0 -96 
+            LINE N 64 -32 0 -32 
+            RECTANGLE N 320 -236 384 -212 
+            LINE N 320 -224 384 -224 
+            LINE N 320 -32 384 -32 
+        END BLOCKDEF
+        BEGIN BLOCK XLXI_5 Bit8FAS
+            PIN B(7:0) B(31:24)
+            PIN A(7:0) A(31:24)
+            PIN CI CI
+            PIN sub sub
+            PIN S(7:0) S(31:24)
+            PIN CO XLXN_56
+        END BLOCK
+        BEGIN BLOCK XLXI_8 Bit8FAS
+            PIN B(7:0) B(23:16)
+            PIN A(7:0) A(23:16)
+            PIN CI XLXN_56
+            PIN sub sub
+            PIN S(7:0) S(23:16)
+            PIN CO XLXN_57
+        END BLOCK
+        BEGIN BLOCK XLXI_9 Bit8FAS
+            PIN B(7:0) B(15:8)
+            PIN A(7:0) A(15:8)
+            PIN CI XLXN_57
+            PIN sub sub
+            PIN S(7:0) S(15:8)
+            PIN CO XLXN_58
+        END BLOCK
+        BEGIN BLOCK XLXI_10 Bit8FAS
+            PIN B(7:0) B(7:0)
+            PIN A(7:0) A(7:0)
+            PIN CI XLXN_58
+            PIN sub sub
+            PIN S(7:0) S(7:0)
+            PIN CO CO
+        END BLOCK
+    END NETLIST
+    BEGIN SHEET 1 3520 2720
+        IOMARKER 736 816 A(31:0) R180 28
+        BUSTAP 800 816 800 912
+        BUSTAP 2320 816 2320 912
+        BUSTAP 1808 816 1808 912
+        BUSTAP 1312 816 1312 912
+        IOMARKER 640 944 B(31:0) R180 28
+        BEGIN BRANCH B(31:0)
+            WIRE 640 944 736 944
+            WIRE 736 944 1248 944
+            WIRE 1248 944 1744 944
+            WIRE 1744 944 2256 944
+        END BRANCH
+        BUSTAP 736 944 736 1040
+        BUSTAP 1248 944 1248 1040
+        BUSTAP 1744 944 1744 1040
+        BUSTAP 2256 944 2256 1040
+        BEGIN BRANCH A(31:0)
+            WIRE 736 816 800 816
+            WIRE 800 816 1312 816
+            WIRE 1312 816 1808 816
+            WIRE 1808 816 2320 816
+        END BRANCH
+        BEGIN BRANCH S(31:0)
+            WIRE 1232 1616 1728 1616
+            WIRE 1728 1616 2224 1616
+            WIRE 2224 1616 2752 1616
+            WIRE 2752 1616 3008 1616
+        END BRANCH
+        BEGIN BRANCH CO
+            WIRE 2736 1376 2944 1376
+        END BRANCH
+        BEGIN INSTANCE XLXI_5 816 1408 R0
+        END INSTANCE
+        BEGIN INSTANCE XLXI_8 1312 1408 R0
+        END INSTANCE
+        BEGIN INSTANCE XLXI_9 1808 1408 R0
+        END INSTANCE
+        BEGIN BRANCH CI
+            WIRE 784 1312 816 1312
+        END BRANCH
+        IOMARKER 784 1312 CI R180 28
+        BEGIN BRANCH XLXN_56
+            WIRE 1200 1376 1248 1376
+            WIRE 1248 1312 1248 1376
+            WIRE 1248 1312 1312 1312
+        END BRANCH
+        BEGIN BRANCH XLXN_57
+            WIRE 1696 1376 1744 1376
+            WIRE 1744 1312 1744 1376
+            WIRE 1744 1312 1808 1312
+        END BRANCH
+        BEGIN BRANCH sub
+            WIRE 752 1504 784 1504
+            WIRE 784 1504 1264 1504
+            WIRE 1264 1504 1760 1504
+            WIRE 1760 1504 2256 1504
+            WIRE 784 1376 816 1376
+            WIRE 784 1376 784 1504
+            WIRE 1264 1376 1312 1376
+            WIRE 1264 1376 1264 1504
+            WIRE 1760 1376 1808 1376
+            WIRE 1760 1376 1760 1504
+            WIRE 2256 1376 2256 1504
+            WIRE 2256 1376 2352 1376
+        END BRANCH
+        BEGIN BRANCH S(31:24)
+            WIRE 1200 1184 1232 1184
+            WIRE 1232 1184 1232 1344
+            WIRE 1232 1344 1232 1520
+            BEGIN DISPLAY 1232 1352 ATTR Name
+                ALIGNMENT SOFT-TVCENTER
+            END DISPLAY
+        END BRANCH
+        BEGIN BRANCH S(23:16)
+            WIRE 1696 1184 1728 1184
+            WIRE 1728 1184 1728 1344
+            WIRE 1728 1344 1728 1520
+            BEGIN DISPLAY 1728 1352 ATTR Name
+                ALIGNMENT SOFT-TVCENTER
+            END DISPLAY
+        END BRANCH
+        BEGIN BRANCH S(15:8)
+            WIRE 2192 1184 2224 1184
+            WIRE 2224 1184 2224 1344
+            WIRE 2224 1344 2224 1520
+            BEGIN DISPLAY 2224 1352 ATTR Name
+                ALIGNMENT SOFT-TVCENTER
+            END DISPLAY
+        END BRANCH
+        BEGIN BRANCH S(7:0)
+            WIRE 2736 1184 2752 1184
+            WIRE 2752 1184 2752 1344
+            WIRE 2752 1344 2752 1520
+            BEGIN DISPLAY 2752 1352 ATTR Name
+                ALIGNMENT SOFT-TVCENTER
+            END DISPLAY
+        END BRANCH
+        BUSTAP 1232 1616 1232 1520
+        BUSTAP 1728 1616 1728 1520
+        BUSTAP 2224 1616 2224 1520
+        BUSTAP 2752 1616 2752 1520
+        IOMARKER 2944 1376 CO R0 28
+        IOMARKER 3008 1616 S(31:0) R0 28
+        BEGIN INSTANCE XLXI_10 2352 1408 R0
+        END INSTANCE
+        BEGIN BRANCH XLXN_58
+            WIRE 2192 1376 2208 1376
+            WIRE 2208 1312 2352 1312
+            WIRE 2208 1312 2208 1376
+        END BRANCH
+        BEGIN BRANCH B(23:16)
+            WIRE 1248 1040 1248 1184
+            WIRE 1248 1184 1312 1184
+        END BRANCH
+        BEGIN BRANCH A(23:16)
+            WIRE 1296 976 1312 976
+            WIRE 1296 976 1296 1248
+            WIRE 1296 1248 1312 1248
+            WIRE 1312 912 1312 976
+        END BRANCH
+        BEGIN BRANCH B(31:24)
+            WIRE 736 1040 736 1184
+            WIRE 736 1184 816 1184
+        END BRANCH
+        BEGIN BRANCH A(31:24)
+            WIRE 800 912 800 1248
+            WIRE 800 1248 816 1248
+        END BRANCH
+        BEGIN BRANCH A(15:8)
+            WIRE 1792 976 1808 976
+            WIRE 1792 976 1792 1248
+            WIRE 1792 1248 1808 1248
+            WIRE 1808 912 1808 976
+        END BRANCH
+        BEGIN BRANCH B(15:8)
+            WIRE 1744 1040 1744 1184
+            WIRE 1744 1184 1808 1184
+        END BRANCH
+        BEGIN BRANCH B(7:0)
+            WIRE 2256 1040 2256 1184
+            WIRE 2256 1184 2352 1184
+        END BRANCH
+        BEGIN BRANCH A(7:0)
+            WIRE 2320 912 2320 1248
+            WIRE 2320 1248 2352 1248
+        END BRANCH
+        IOMARKER 752 1504 sub R180 28
+    END SHEET
+END SCHEMATIC

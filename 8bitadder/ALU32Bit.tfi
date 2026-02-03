@@ -1,0 +1,15 @@
+
+
+
+// Instantiate the module
+ALU32Bit instance_name (
+    .a(a), 
+    .b(b), 
+    .cin(cin), 
+    .sub(sub), 
+    .op(op), 
+    .res(res), 
+    .cout(cout)
+    );
+
+

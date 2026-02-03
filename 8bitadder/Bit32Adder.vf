@@ -1,0 +1,59 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : Bit32Adder.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:47
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/Bit32Adder.sch" Bit32Adder.vf
+//Design Name: Bit32Adder
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module Bit32Adder(A, 
+                  B, 
+                  CI, 
+                  CO, 
+                  S);
+
+    input [31:0] A;
+    input [31:0] B;
+    input CI;
+   output CO;
+   output [31:0] S;
+   
+   wire XLXN_1;
+   wire XLXN_2;
+   wire XLXN_3;
+   
+   Bit8FA XLXI_1 (.A(B[31:24]), 
+                  .B(A[31:24]), 
+                  .CI(CI), 
+                  .CO(XLXN_1), 
+                  .S(S[31:24]));
+   Bit8FA XLXI_2 (.A(B[23:16]), 
+                  .B(A[23:16]), 
+                  .CI(XLXN_1), 
+                  .CO(XLXN_2), 
+                  .S(S[23:16]));
+   Bit8FA XLXI_3 (.A(B[15:8]), 
+                  .B(A[15:8]), 
+                  .CI(XLXN_2), 
+                  .CO(XLXN_3), 
+                  .S(S[15:8]));
+   Bit8FA XLXI_4 (.A(B[7:0]), 
+                  .B(A[7:0]), 
+                  .CI(XLXN_3), 
+                  .CO(CO), 
+                  .S(S[7:0]));
+endmodule

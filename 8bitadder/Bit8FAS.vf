@@ -1,0 +1,93 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : Bit8FAS.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:52
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/Bit8FAS.sch" Bit8FAS.vf
+//Design Name: Bit8FAS
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module Bit8FAS(A, 
+               B, 
+               CI, 
+               sub, 
+               CO, 
+               S);
+
+    input [7:0] A;
+    input [7:0] B;
+    input CI;
+    input sub;
+   output CO;
+   output [7:0] S;
+   
+   wire XLXN_252;
+   wire XLXN_253;
+   wire XLXN_254;
+   wire XLXN_256;
+   wire XLXN_257;
+   wire XLXN_258;
+   wire XLXN_284;
+   
+   Bit1FAS XLXI_1 (.A(A[7]), 
+                   .B(B[7]), 
+                   .CI(XLXN_252), 
+                   .Sub(sub), 
+                   .CO(CO), 
+                   .S(S[7]));
+   Bit1FAS XLXI_2 (.A(A[6]), 
+                   .B(B[6]), 
+                   .CI(XLXN_253), 
+                   .Sub(sub), 
+                   .CO(XLXN_252), 
+                   .S(S[6]));
+   Bit1FAS XLXI_3 (.A(A[5]), 
+                   .B(B[5]), 
+                   .CI(XLXN_254), 
+                   .Sub(sub), 
+                   .CO(XLXN_253), 
+                   .S(S[5]));
+   Bit1FAS XLXI_4 (.A(A[4]), 
+                   .B(B[4]), 
+                   .CI(XLXN_284), 
+                   .Sub(sub), 
+                   .CO(XLXN_254), 
+                   .S(S[4]));
+   Bit1FAS XLXI_5 (.A(A[3]), 
+                   .B(B[3]), 
+                   .CI(XLXN_256), 
+                   .Sub(sub), 
+                   .CO(XLXN_284), 
+                   .S(S[3]));
+   Bit1FAS XLXI_6 (.A(A[2]), 
+                   .B(B[2]), 
+                   .CI(XLXN_257), 
+                   .Sub(sub), 
+                   .CO(XLXN_256), 
+                   .S(S[2]));
+   Bit1FAS XLXI_7 (.A(A[1]), 
+                   .B(B[1]), 
+                   .CI(XLXN_258), 
+                   .Sub(sub), 
+                   .CO(XLXN_257), 
+                   .S(S[1]));
+   Bit1FAS XLXI_8 (.A(A[0]), 
+                   .B(B[0]), 
+                   .CI(CI), 
+                   .Sub(sub), 
+                   .CO(XLXN_258), 
+                   .S(S[0]));
+endmodule

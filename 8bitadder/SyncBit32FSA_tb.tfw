@@ -1,0 +1,60 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2003 Xilinx, Inc.
+// All Right Reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : ISE
+//  /   /         Filename : SyncBit32FSA_tb.tfw
+// /___/   /\     Timestamp : Mon Jan 26 14:24:08 2026
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: 
+//Design Name: SyncBit32FSA_tb
+//Device: Xilinx
+//
+`timescale 1ns/1ps
+
+module SyncBit32FSA_tb;
+    reg [31:0] A = 32'b00000000000000000000000000000000;
+    reg [31:0] B = 32'b00000000000000000000000000000000;
+    reg ce = 1'b0;
+    reg clk = 1'b0;
+    reg clr = 1'b0;
+    reg XLXN_50 = 1'b0;
+    wire Cout;
+    wire [31:0] S;
+
+    parameter PERIOD = 20;
+    parameter real DUTY_CYCLE = 0.5;
+    parameter OFFSET = 0;
+
+    initial    // Clock process for clk
+    begin
+        #OFFSET;
+        forever
+        begin
+            clk = 1'b0;
+            #(PERIOD-(PERIOD*DUTY_CYCLE)) clk = 1'b1;
+            #(PERIOD*DUTY_CYCLE);
+        end
+    end
+
+    SyncBit32FA UUT (
+        .A(A),
+        .B(B),
+        .ce(ce),
+        .clk(clk),
+        .clr(clr),
+        .XLXN_50(XLXN_50),
+        .Cout(Cout),
+        .S(S));
+
+    initial begin
+    end
+
+endmodule
+

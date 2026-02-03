@@ -1,0 +1,27 @@
+Command line:
+   ./ALU32Bit_tb_selfcheck_beh_isim_beh.exe
+     -intstyle  ise
+     -ipchost  localhost
+     -ipcport  1142
+
+Mon Jan 26 23:26:55 2026
+
+Total Line Count : 1907
+
+ Elaboration Time: 0.359375 sec
+
+ Current Memory Usage: 146.719 Meg
+
+ Total Signals          : 3132
+ Total Nets             : 1005
+ Total Signal Drivers   : 979
+ Total Blocks           : 681
+ Total Primitive Blocks : 643
+ Total Processes        : 1528
+ Total Traceable Variables  : 413
+ Total Scalar Nets and Variables : 1698
+ntrace select -o on -m / -l this 
+ntrace start 
+isimrun 1000 ns 
+Simulator is doing circuit initialization process.
+Finished circuit initialization process.

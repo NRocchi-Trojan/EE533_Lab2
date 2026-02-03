@@ -1,0 +1,7 @@
+verilog work "Bit1FAS.vf"
+verilog work "Bit8FAS.vf"
+vhdl work "fd31ce.vhd"
+verilog work "Bit32FAS.vf"
+verilog work "SyncBit32FAS.vf"
+verilog work "SyncBit32FAS_tb.ant"
+verilog work "C:/Xilinx/10.1/ISE/verilog/src/glbl.v"

@@ -1,0 +1,187 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 10.1
+//  \   \         Application : sch2verilog
+//  /   /         Filename : ALU1Bit.vf
+// /___/   /\     Timestamp : 01/26/2026 22:39:59
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\10.1\ISE\bin\nt\unwrapped\sch2verilog.exe -intstyle ise -family spartan3a -w "C:/Documents and Settings/student/Desktop/8bitadder/ALU1Bit.sch" ALU1Bit.vf
+//Design Name: ALU1Bit
+//Device: spartan3a
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale  100 ps / 10 ps
+
+module M4_1E_HXILINX_ALU1Bit (O, D0, D1, D2, D3, E, S0, S1);
+    
+
+   output O;
+
+   input  D0;
+   input  D1;
+   input  D2;
+   input  D3;
+   input  E;
+   input  S0;
+   input  S1;
+
+   reg O;
+
+   always @ ( D0 or D1 or D2 or D3 or E or S0 or S1)
+   begin
+      if(!E)
+      O <= 1'b0;
+      else 
+      begin
+        case({S1,S0})
+        2'b00 : O <= D0;
+        2'b01 : O <= D1;
+        2'b10 : O <= D2;
+        2'b11 : O <= D3;
+        endcase
+      end
+   end
+    
+endmodule
+`timescale  100 ps / 10 ps
+
+module M2_1_HXILINX_ALU1Bit (O, D0, D1, S0);
+    
+
+   output O;
+
+   input  D0;
+   input  D1;
+   input  S0;
+
+   reg O;
+
+   always @ ( D0 or D1 or S0)
+   begin
+      case(S0)
+      1'b0 : O <= D0;
+      1'b1 : O <= D1;
+      endcase
+   end
+    
+endmodule
+`timescale 1ns / 1ps
+
+module ALU1Bit(A, 
+               B, 
+               CI, 
+               clk, 
+               op, 
+               Sub, 
+               Cout, 
+               res);
+
+    input A;
+    input B;
+    input CI;
+    input clk;
+    input [1:0] op;
+    input Sub;
+   output Cout;
+   output res;
+   
+   wire carry;
+   wire CO;
+   wire in1;
+   wire in2;
+   wire result;
+   wire S;
+   wire XLXN_9;
+   wire XLXN_10;
+   wire XLXN_11;
+   wire XLXN_12;
+   wire XLXN_15;
+   wire XLXN_16;
+   wire XLXN_23;
+   wire XLXN_24;
+   wire XLXN_29;
+   wire XLXN_37;
+   wire XLXN_76;
+   wire XLXN_89;
+   
+   XOR2 U0 (.I0(in2), 
+            .I1(in1), 
+            .O(XLXN_12));
+   AND2 U1 (.I0(in2), 
+            .I1(in1), 
+            .O(XLXN_15));
+   AND2 U2 (.I0(carry), 
+            .I1(in2), 
+            .O(XLXN_10));
+   AND2 U3 (.I0(in1), 
+            .I1(carry), 
+            .O(XLXN_16));
+   XOR2 U4 (.I0(carry), 
+            .I1(XLXN_12), 
+            .O(S));
+   OR3 U5 (.I0(XLXN_11), 
+           .I1(XLXN_10), 
+           .I2(XLXN_9), 
+           .O(CO));
+   XOR2 XLXI_1 (.I0(Sub), 
+                .I1(XLXN_15), 
+                .O(XLXN_9));
+   XOR2 XLXI_2 (.I0(Sub), 
+                .I1(XLXN_16), 
+                .O(XLXN_11));
+   FD XLXI_3 (.C(clk), 
+              .D(A), 
+              .Q(in1));
+   defparam XLXI_3.INIT = 1'b0;
+   FD XLXI_4 (.C(clk), 
+              .D(B), 
+              .Q(in2));
+   defparam XLXI_4.INIT = 1'b0;
+   FD XLXI_5 (.C(clk), 
+              .D(CI), 
+              .Q(carry));
+   defparam XLXI_5.INIT = 1'b0;
+   AND2 XLXI_6 (.I0(in2), 
+                .I1(in1), 
+                .O(XLXN_24));
+   OR2 XLXI_7 (.I0(in2), 
+               .I1(in1), 
+               .O(XLXN_23));
+   M4_1E_HXILINX_ALU1Bit XLXI_8 (.D0(XLXN_23), 
+                                 .D1(XLXN_24), 
+                                 .D2(S), 
+                                 .D3(XLXN_29), 
+                                 .E(XLXN_37), 
+                                 .S0(op[0]), 
+                                 .S1(op[1]), 
+                                 .O(result));
+   // synthesis attribute HU_SET of XLXI_8 is "XLXI_8_0"
+   GND XLXI_9 (.G(XLXN_29));
+   NAND2 XLXI_11 (.I0(op[1]), 
+                  .I1(op[0]), 
+                  .O(XLXN_37));
+   M2_1_HXILINX_ALU1Bit XLXI_29 (.D0(CO), 
+                                 .D1(in1), 
+                                 .S0(XLXN_76), 
+                                 .O(XLXN_89));
+   // synthesis attribute HU_SET of XLXI_29 is "XLXI_29_1"
+   AND2 XLXI_30 (.I0(op[1]), 
+                 .I1(op[0]), 
+                 .O(XLXN_76));
+   FD XLXI_31 (.C(clk), 
+               .D(result), 
+               .Q(res));
+   defparam XLXI_31.INIT = 1'b0;
+   FD XLXI_32 (.C(clk), 
+               .D(XLXN_89), 
+               .Q(Cout));
+   defparam XLXI_32.INIT = 1'b0;
+endmodule

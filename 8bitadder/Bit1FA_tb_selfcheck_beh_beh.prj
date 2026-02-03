@@ -1,0 +1,3 @@
+verilog work "Bit1FA.vf"
+verilog work "Bit1FA_tb_selfcheck_beh.v"
+verilog work "C:/Xilinx/10.1/ISE/verilog/src/glbl.v"

@@ -1,0 +1,13 @@
+[Inputs]
+a
+b
+cin
+sub
+=op[1:0]=
+[Outputs]
+res
+cout
+[BiDir]
+[ATTRIBUTES]
+VeriModel ALU1Bit_ver
+

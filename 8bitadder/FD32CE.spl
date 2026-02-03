@@ -1,0 +1,8 @@
+[Inputs]
+C
+CE
+CLR
+=D[31:0]=
+[Outputs]
+=Q[31:0]=
+[BiDir]
